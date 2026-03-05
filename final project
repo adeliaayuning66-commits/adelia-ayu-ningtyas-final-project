@@ -1,0 +1,96 @@
+# =========================
+# Kalkulator Sederhana
+# =========================
+
+riwayat = []  # list untuk menyimpan history
+
+
+# ---------- FUNGSI OPERASI ----------
+def tambah(a, b):
+    return a + b
+
+
+def kurang(a, b):
+    return a - b
+
+
+def kali(a, b):
+    return a * b
+
+
+def bagi(a, b):
+    if b == 0:
+        return None
+    return a / b
+
+
+# ---------- FUNGSI BANTU ----------
+def input_angka(pesan):
+    while True:
+        nilai = input(pesan)
+        try:
+            return float(nilai)
+        except ValueError:
+            print("❌ Masukkan angka yang valid!")
+
+
+def tampilkan_riwayat():
+    print("\n=== Riwayat Perhitungan ===")
+    if not riwayat:
+        print("Belum ada perhitungan.")
+        return
+
+    for i, item in enumerate(riwayat, start=1):
+        print(f"{i}. {item}")
+
+
+# ---------- MENU UTAMA ----------
+def menu():
+    while True:
+        print("\n===== KALKULATOR =====")
+        print("1. Tambah (+)")
+        print("2. Kurang (-)")
+        print("3. Kali (*)")
+        print("4. Bagi (/)")
+        print("5. Lihat riwayat")
+        print("6. Keluar")
+
+        pilihan = input("Pilih menu: ")
+
+        if pilihan in ["1", "2", "3", "4"]:
+            a = input_angka("Angka pertama: ")
+            b = input_angka("Angka kedua: ")
+
+            if pilihan == "1":
+                hasil = tambah(a, b)
+                simbol = "+"
+            elif pilihan == "2":
+                hasil = kurang(a, b)
+                simbol = "-"
+            elif pilihan == "3":
+                hasil = kali(a, b)
+                simbol = "*"
+            else:
+                hasil = bagi(a, b)
+                simbol = "/"
+
+            if hasil is None:
+                print("❌ Tidak bisa dibagi 0!")
+            else:
+                teks = f"{a} {simbol} {b} = {hasil}"
+                print(f"✅ Hasil: {hasil}")
+                riwayat.append(teks)
+
+        elif pilihan == "5":
+            tampilkan_riwayat()
+
+        elif pilihan == "6":
+            print("Terima kasih sudah menggunakan kalkulator 👋")
+            break
+
+        else:
+            print("❌ Menu tidak valid!")
+
+
+# ---------- PROGRAM MULAI ----------
+menu()
